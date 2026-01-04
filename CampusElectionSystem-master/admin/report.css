@@ -1,0 +1,35 @@
+﻿html, body {
+    font-family: Verdana, Roboto, 'Lucida Grande', Arial, sans-serif;
+	margin: 0px;
+}
+
+h5 {
+	border-bottom: 2px solid #c1272f;
+	font-size: 12px;
+	margin: 8px;
+}
+
+p {
+	font-size: 12px;
+	margin: 8px;
+}
+
+table {
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+table.listtable {
+	text-align: center;
+	width: 100%;
+}
+
+.bordertop {
+	border-top: 1px solid #c1272f;
+	border-bottom: 2px solid #c1272f;
+}
+
+.formtable {
+	border-bottom: 4px solid #c1272f;
+	width: 100%;
+}

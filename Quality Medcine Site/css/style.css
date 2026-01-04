@@ -1,0 +1,43 @@
+/* Custom CSS for Quality Medigen Pharmaceuticals Website */
+
+/* General Body Styling (ensure Inter font is loaded via CDN in HTML) */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animations */
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-down {
+    animation: fade-in-down 0.8s ease-out forwards;
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+}
+
+/* Shake on Hover (defined in HTML <style> for immediate availability) */
+/* You can move the @keyframes shake and .shake-on-hover rule here if preferred */
+
+/* Utility classes for consistency (Tailwind handles most of these) */
+/* This file is mainly for custom animations or specific overrides */

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Medigen Pharmaceuticals - Product Gallery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-gray-50 font-inter text-gray-800 flex flex-col">
+
+    <!-- Custom CSS for shake animation (can also be in style.css) -->
+    <style>
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        .shake-on-hover:hover {
+            animation: shake 0.3s ease-in-out infinite;
+        }
+
+        /* Styles for the product detail modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* shadow-xl */
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #4a5568; /* gray-700 */
+        }
+        .modal-close-btn:hover {
+            color: #e53e3e; /* red-600 */
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center flex-wrap">
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <!-- Company Logo -->
+                <img src="images/your-company-logo.jpg" alt="Quality Medigen Pharmaceuticals Logo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/32x32/e0f2fe/2563eb?text=Logo';">
+                <h1 class="text-2xl font-bold">
+                    <span class="text-red-700">Quality Medigen</span> <span class="text-blue-700">Pharmaceuticals</span>
+                </h1>
+            </div>
+            <!-- Navigation -->
+            <nav class="mt-4 md:mt-0 flex-grow flex justify-center">
+                <ul class="flex flex-wrap justify-center space-x-4">
+                    <li><a href="index.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Home</a></li>
+                    <li><a href="aboutus.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">About Us</a></li>
+                    <li><a href="products.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Products</a></li>
+                    <li><a href="product-gallery.html" class="px-4 py-2 rounded-lg transition-colors duration-200 bg-blue-600 text-white shadow-md shake-on-hover">Product Gallery</a></li>
+                    <li><a href="quality-compliance.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Quality & Compliance</a></li>
+                    <li><a href="contact.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto p-6 md:p-8">
+        <section class="py-12 bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">Our Complete Product Gallery</h2>
+            <p class="text-lg text-gray-700 text-center mb-10 max-w-3xl mx-auto">
+                Explore our full range of pharmaceutical products. Click on any product to view more details.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="product-gallery-container">
+                <!-- Product cards will be loaded here by script.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-detail-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                <img id="modal-product-image" src="" alt="Product Image" class="w-full md:w-1/2 lg:w-1/3 h-auto object-contain rounded-lg shadow-md max-h-96" onerror="this.onerror=null; this.src='https://placehold.co/300x300/cccccc/333333?text=Product';">
+                <div class="text-center md:text-left">
+                    <h3 id="modal-product-name" class="text-3xl font-bold text-blue-800 mb-3"></h3>
+                    <p id="modal-product-spec" class="text-lg text-gray-700 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white p-6 text-center rounded-t-xl mt-8">
+        <div class="container mx-auto">
+            <p>&copy; <span id="current-year-gallery"></span> Quality Medigen Pharmaceuticals. All rights reserved.</p>
+            <p class="mt-2 text-sm">Committed to Quality and Regulatory Compliance.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

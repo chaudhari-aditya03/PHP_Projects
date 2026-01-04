@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Coder: Student Login</title>
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Bootstrap CSS (using Bootstrap 4 for consistency with previous student dashboard, but with modern styles) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <style>
+        :root {
+            --primary-blue: #60a5fa; /* Sky blue */
+            --dark-blue: #3b82f6; /* Darker sky blue */
+            --light-blue: #bfdbfe; /* Lighter sky blue */
+            --text-color: #333;
+            --card-bg: #fff;
+            --border-color: #e2e8f0;
+            --secondary-text: #6c757d; /* Bootstrap secondary text color */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f0f9ff; /* Very light sky blue background */
+            font-family: 'Nunito', sans-serif; /* Using Nunito as per original template */
+            color: var(--text-color);
+        }
+
+        /* Spinner Styles (from original template) */
+        #spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        #spinner.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        #spinner.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .spinner-border {
+            color: var(--primary-blue) !important; /* Apply primary blue to spinner */
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--card-bg) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 0.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--dark-blue); /* Adjust brand color */
+        }
+        .navbar-brand img {
+            height: 40px; /* Adjusted logo size */
+            margin-right: 10px;
+        }
+        .navbar-nav .nav-item .nav-link {
+            font-weight: 600;
+            color: var(--text-color);
+            padding: 0.75rem 1rem;
+            transition: color 0.3s;
+        }
+        .navbar-nav .nav-item .nav-link:hover,
+        .navbar-nav .nav-item .nav-link.active {
+            color: var(--primary-blue);
+        }
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .dropdown-item {
+            color: var(--text-color);
+        }
+        .dropdown-item:hover {
+            background-color: var(--light-blue);
+            color: var(--dark-blue);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/img/banner-1.jpg') no-repeat center center;
+            background-size: cover;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 3rem !important;
+        }
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            animation-duration: 1s; /* For wow.js */
+        }
+        .breadcrumb-item a {
+            color: white !important;
+            text-decoration: none;
+        }
+        .breadcrumb-item.active {
+            color: var(--light-blue) !important;
+        }
+
+        /* Login Section */
+        .login-section {
+            flex-grow: 1; /* Allows content to take available space */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        .login-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border-color);
+            animation-duration: 1s; /* For wow.js */
+        }
+        .login-card h1 {
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        .form-floating label {
+            color: var(--secondary-text);
+        }
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            padding: 1rem 1rem; /* Adjust padding for better look with floating labels */
+            height: auto; /* Required for form-floating */
+        }
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.25); /* Bootstrap-like focus glow */
+        }
+        .btn-custom-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+            border-radius: 5px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            width: 100%;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.2s;
+        }
+        .btn-custom-primary:hover {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+            transform: translateY(-2px);
+            color: white; /* Ensure text remains white on hover */
+        }
+        .btn-custom-primary:focus {
+            box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.5);
+        }
+        .login-card p a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-card p a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: #212529; /* Dark background */
+            color: rgba(255, 255, 255, 0.7);
+            padding-top: 5rem;
+            margin-top: 5rem;
+        }
+        .footer h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        .footer p, .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            color: var(--primary-blue);
+        }
+        .footer .btn-social {
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        .footer .btn-social:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+        .footer .position-relative .form-control {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+        }
+        .footer .position-relative .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .footer .position-relative .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        .footer .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+        .footer .copyright a {
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <img src="https://placehold.co/50x50/3b82f6/ffffff?text=SC" alt="Secret Coder Logo">
+            <p class="m-0 fw-bold">Secret<span style="color: var(--primary-blue);">Coder</span></p>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-toggle="collapse" data-target="#navbarCollapse" style="border: none;">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ml-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="courses.html" class="nav-item nav-link">Courses</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Pages</a>
+                    <div class="dropdown-menu fade-down m-0" aria-labelledby="navbarDropdown">
+                        <a href="team.html" class="dropdown-item">Our Team</a>
+                        <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                    </div>
+                </div>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+                <a href="login.html" class="nav-item nav-link active"><i class="fa fa-user"></i> Login</a>
+                <a href="#" class="nav-item nav-link">
+                    <div id="google_translate_element"></div>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-primary py-5 mb-5 page-header">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1 class="display-3 text-white animated slideInDown">Login</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+                            <li class="breadcrumb-item text-white active" aria-current="page">Login</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Login Start -->
+    <div class="container-xxl py-2 mt-4 login-section">
+        <div class="container">
+            <div class="row g-4 wow fadeInUp justify-content-center" data-wow-delay="0.5s">
+                <div class="col-lg-6 col-md-8">
+                    <div class="login-card">
+                        <h1 class="mb-5">Login</h1>
+                        <form action="studentDashboard.html" method="get">
+                            <div class="form-group mb-4">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+                                    <label for="email"><i class="fas fa-envelope mr-2"></i>Email Address</label>
+                                </div>
+                            </div>
+                            <div class="form-group mb-4">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                                    <label for="password"><i class="fas fa-lock mr-2"></i>Password</label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <p class="mb-0"><a href="#">Forgot password?</a></p>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <button class="btn btn-custom-primary" type="submit"><i class="fas fa-sign-in-alt mr-2"></i>Login</button>
+                            </div>
+
+                            <div class="col-12 text-center">
+                                <p class="mb-0">Don't have an account? <a class="text-decoration-none" href="student-registration.html">Signup</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Login End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Quick Link</h4>
+                    <p><a class="text-light" href="about.html">About Us</a></p>
+                    <p><a class="text-light" href="contact.html">Contact Us</a></p>
+                    <p><a class="text-light" href="#">Privacy Policy</a></p>
+                    <p><a class="text-light" href="#">Terms & Condition</a></p>
+                    <p><a class="text-light" href="#">FAQs & Help</a></p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Contact</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, Bangalore, Karnataka</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+91 8683045908</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>secretcoder@gmail.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Subscribe to our Newsletter</h4>
+                    <p>Subscribe now and join our growing community of learners committed to lifelong education! </p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                        <form action="#">
+                            <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="email" placeholder="Your email" required>
+                            <button type="submit" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="index.html">Secret Coder</a>, All Right Reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script>
+        // Spinner logic
+        var spinner = function () {
+            setTimeout(function () {
+                if ($('#spinner').length > 0) {
+                    $('#spinner').removeClass('show').addClass('hide');
+                }
+            }, 1); // Reduced delay for faster disappearance in demo
+        };
+        spinner();
+
+        // Initiate WOW.js for animations
+        new WOW().init();
+
+        // Google Translate (Note: May not work directly in iframe preview)
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Medigen Pharmaceuticals - About Us</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-gray-50 font-inter text-gray-800 flex flex-col">
+
+    <!-- Custom CSS for shake animation (can also be in style.css) -->
+    <style>
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        .shake-on-hover:hover {
+            animation: shake 0.3s ease-in-out infinite;
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center flex-wrap">
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <!-- Company Logo -->
+                <img src="images/your-company-logo.jpg" alt="Quality Medigen Pharmaceuticals Logo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/32x32/e0f2fe/2563eb?text=Logo';">
+                <h1 class="text-2xl font-bold">
+                    <span class="text-red-700">Quality Medigen</span> <span class="text-blue-700">Pharmaceuticals</span>
+                </h1>
+            </div>
+            <!-- Navigation -->
+            <nav class="mt-4 md:mt-0 flex-grow flex justify-center">
+                <ul class="flex flex-wrap justify-center space-x-4">
+                    <li><a href="index.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Home</a></li>
+                    <li><a href="aboutus.html" class="px-4 py-2 rounded-lg transition-colors duration-200 bg-blue-600 text-white shadow-md shake-on-hover">About Us</a></li>
+                    <li><a href="products.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Products</a></li>
+                    <li><a href="product-gallery.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Product Gallery</a></li>
+                    <li><a href="quality-compliance.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Quality & Compliance</a></li>
+                    <li><a href="contact.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto p-6 md:p-8">
+        <section class="py-12 bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">
+                About <span class="text-red-700">Quality Medigen</span> <span class="text-blue-700">Pharmaceuticals</span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        At <span class="font-bold text-red-700">Quality Medigen</span> <span class="font-bold text-blue-700">Pharmaceuticals</span>, established in <span class="font-semibold">June 2025</span>, we embarked on a journey to redefine pharmaceutical wholesale. Our inspiration stems from a deep-seated commitment to public health and the belief that access to quality medication is a fundamental right. We aim to bridge the gap between reputable manufacturers and healthcare providers, ensuring a seamless and reliable supply chain.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        <span class="font-semibold text-blue-600">Our Mission:</span> To be the most trusted and efficient pharmaceutical wholesale partner, consistently delivering high-quality, authentic, and affordable medicines to healthcare institutions and pharmacies, thereby contributing to healthier communities.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        <span class="font-semibold text-blue-600">Our Vision:</span> To become a leading name in pharmaceutical distribution, recognized for our unwavering commitment to quality, integrity, and innovation in serving the evolving needs of the healthcare sector.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        <span class="font-semibold text-blue-600">Our Company Culture:</span> We foster a culture of excellence, accountability, and continuous improvement. Our team is driven by a shared passion for healthcare, operating with utmost professionalism, transparency, and a strong ethical compass. We believe in collaborative growth, valuing our partnerships with both suppliers and clients.
+                    </p>
+                </div>
+                <div class="flex justify-center">
+                    <!-- IMPORTANT: Replace this placeholder image with your actual team/facility image -->
+                    <img
+                        src="images/your-team-or-facility-image.jpg"
+                        alt="Quality Medigen Pharmaceuticals Team/Facility"
+                        class="rounded-lg shadow-md w-full max-w-md"
+                        onerror="this.onerror=null; this.src='https://placehold.co/500x300/e0f2fe/2563eb?text=Image+Not+Available';"
+                    />
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">Our Values</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg shadow-sm">
+                        <!-- Award SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award text-blue-600 mx-auto mb-3">
+                            <circle cx="12" cy="8" r="6" />
+                            <path d="M15.477 12.89 17.18 21l-5.18-2-5.18 2 1.703-8.11" />
+                        </svg>
+                        <h4 class="font-semibold text-xl mb-2">Quality</h4>
+                        <p class="text-gray-600 text-sm">Uncompromising standards in product integrity and service delivery.</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-lg shadow-sm">
+                        <!-- Handshake SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake text-blue-600 mx-auto mb-3">
+                            <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1-.2-1.4-.6L3 7" />
+                            <path d="M7 18v3" />
+                            <path d="M17 21v-2a2 2 0 0 0-2-2H7" />
+                            <path d="M7 7V3" />
+                            <path d="M18 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1-.2-1.4-.6L13 7" />
+                            <path d="M17 18v3" />
+                            <path d="M17 7V3" />
+                        </svg>
+                        <h4 class="font-semibold text-xl mb-2">Integrity</h4>
+                        <p class="text-gray-600 text-sm">Operating with honesty, ethics, and transparency in all dealings.</p>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-lg shadow-sm">
+                        <!-- Users SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users text-blue-600 mx-auto mb-3">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <h4 class="font-semibold text-xl mb-2">Customer Focus</h4>
+                        <p class="text-gray-600 text-sm">Prioritizing client needs and delivering exceptional service.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white p-6 text-center rounded-t-xl mt-8">
+        <div class="container mx-auto">
+            <p>&copy; <span id="current-year-about"></span> Quality Medigen Pharmaceuticals. All rights reserved.</p>
+            <p class="mt-2 text-sm">Committed to Quality and Regulatory Compliance.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

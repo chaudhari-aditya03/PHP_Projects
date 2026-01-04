@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Practice</title>
+  <style>
+    .highlight {
+      padding: 5px;
+    }
+    .note {
+      margin: 5px;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      background-color: lightgray;
+    }
+    .frame {
+      padding: 10px;
+      margin: 5px;
+    }
+    .item {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+<!-- Change Text by ID
+Create a function that changes the text of an element with id="title" to "Welcome to My Page".
+
+Change Background by Class
+Change the background color of all elements with class="highlight" to yellow.
+
+Hide an Element by ID
+Write a function that hides an element with id="box1" by setting display: none.
+
+Increase Font Size of Class Elements
+Use a loop to set the font size to 24px for all elements with class="note".
+
+Set Image Width by ID
+Create a function that sets the width of an image with id="profilePic" to 200px.
+
+Toggle Visibility
+Write a function that toggles visibility of all "item" class elements (if visible â†’ hide, if hidden â†’ show).
+
+Apply Different Colors
+Use a loop to apply different colors to elements with class "box", like: -->
+  <h1 id="title">Original Title</h1>
+
+  <button onclick="changeTitleText()">Change Title Text</button>
+  <button onclick="highlightBackground()">Highlight Background</button>
+  <button onclick="hideBox()">Hide Box</button>
+  <button onclick="increaseFontSize()">Increase Font Size</button>
+  <button onclick="setImageWidth()">Set Image Width</button>
+  <button onclick="toggleVisibility()">Toggle Items</button>
+  <button onclick="applyBoxColors()">Apply Colors</button>
+  <button onclick="addFrameBorder()">Add Border</button>
+  <button onclick="countItems()">Count Items</button>
+  <button onclick="makeItemsUppercase()">Uppercase Items</button>
+
+  <div class="highlight">Hello</div>
+  <div class="highlight">World</div>
+
+  <div id="box1" class="frame">This is Box 1 (can be hidden)</div>
+
+  <div class="note">Note 1</div>
+  <div class="note">Note 2</div>
+
+  <img id="profilePic" src="https://via.placeholder.com/150" alt="Profile Picture">
+
+  <div class="item">Item One</div>
+  <div class="item">Item Two</div>
+  <div class="item">Item Three</div>
+
+  <div class="box">Box 1</div>
+  <div class="box">Box 2</div>
+  <div class="box">Box 3</div>
+  <div class="box">Box 4</div>
+  <div class="box">Box 5</div>
+
+  <div class="frame">Frame 1</div>
+  <div class="frame">Frame 2</div>
+
+  <script>
+    function changeTitleText() {
+      let a =document.getElementById("title");
+      a.innerText = "Welcome to My Page";
+    }
+
+    function highlightBackground() {
+      const elements = document.getElementsByClassName("highlight");
+      for (let el of elements) {
+        el.style.backgroundColor = "yellow";
+      }
+    }
+
+    function hideBox() {
+      document.getElementById("box1").style.display = "none";
+    }
+
+    function increaseFontSize() {
+      const notes = document.getElementsByClassName("note");
+      for (let el of notes) {
+        el.style.fontSize = "24px";
+      }
+    }
+
+    function setImageWidth() {
+      document.getElementById("profilePic").style.width = "200px";
+    }
+
+    function toggleVisibility() {
+      const items = document.getElementsByClassName("item");
+      for (let el of items) {
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      }
+    }
+
+    function applyBoxColors() {
+      const colors = ["red", "green", "blue", "orange", "purple"];
+      const boxes = document.getElementsByClassName("box");
+      for (let i = 0; i < boxes.length; i++) {
+        boxes[i].style.backgroundColor = colors[i % colors.length];
+      }
+    }
+
+    function addFrameBorder() {
+      const frames = document.getElementsByClassName("frame");
+      for (let el of frames) {
+        el.style.border = "2px solid black";
+      }
+    }
+
+    function countItems() {
+      const count = document.getElementsByClassName("item").length;
+      alert("Total items: " + count);
+    }
+
+    function makeItemsUppercase() {
+      const items = document.getElementsByClassName("item");
+      for (let el of items) {
+        el.innerText = el.innerText.toUpperCase();
+      }
+    }
+  </script>
+
+</body>
+</html>

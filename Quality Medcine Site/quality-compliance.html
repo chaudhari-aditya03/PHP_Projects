@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Medigen Pharmaceuticals - Quality & Compliance</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-gray-50 font-inter text-gray-800 flex flex-col">
+
+    <!-- Custom CSS for shake animation (can also be in style.css) -->
+    <style>
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+            100% { transform: translateX(0); }
+        }
+        .shake-on-hover:hover {
+            animation: shake 0.3s ease-in-out infinite;
+        }
+    </style>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center flex-wrap">
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <!-- Company Logo -->
+                <img src="images/your-company-logo.jpg" alt="Quality Medigen Pharmaceuticals Logo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/32x32/e0f2fe/2563eb?text=Logo';">
+                <h1 class="text-2xl font-bold">
+                    <span class="text-red-700">Quality Medigen</span> <span class="text-blue-700">Pharmaceuticals</span>
+                </h1>
+            </div>
+            <!-- Navigation -->
+            <nav class="mt-4 md:mt-0 flex-grow flex justify-center">
+                <ul class="flex flex-wrap justify-center space-x-4">
+                    <li><a href="index.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Home</a></li>
+                    <li><a href="aboutus.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">About Us</a></li>
+                    <li><a href="products.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Products</a></li>
+                    <li><a href="product-gallery.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Product Gallery</a></li>
+                    <li><a href="quality-compliance.html" class="px-4 py-2 rounded-lg transition-colors duration-200 bg-blue-600 text-white shadow-md shake-on-hover">Quality & Compliance</a></li>
+                    <li><a href="contact.html" class="px-4 py-2 rounded-lg transition-colors duration-200 text-gray-700 hover:bg-gray-100 shake-on-hover">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto p-6 md:p-8">
+        <section class="py-12 bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8 text-center">Quality & Regulatory Compliance</h2>
+            <p class="text-lg text-gray-700 text-center mb-10 max-w-3xl mx-auto">
+                Our commitment to quality and compliance is at the core of Quality Medigen Pharmaceuticals' operations. We strictly adhere to all regulatory requirements to ensure the safety, efficacy, and integrity of the pharmaceutical products we distribute.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <!-- FDA Licenses Section -->
+                <div class="bg-blue-50 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4 flex items-center">
+                        <!-- Badge Check SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check mr-3 text-green-600">
+                            <path d="M3.85 8.62L12 2l8.15 6.62A4 4 0 0 1 22 14v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a4 4 0 0 1 1.85-5.38Z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        FDA Licenses
+                    </h3>
+                    <p class="text-gray-700 mb-4">
+                        Quality Medigen Pharmaceuticals is proud to hold the following essential licenses from the Food and Drug Administration (FDA), demonstrating our full compliance with drug distribution regulations:
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>
+                            <span class="font-semibold text-blue-600">Form 20B: Wholesale Drug License</span>
+                            <p class="text-sm text-gray-600 ml-5">
+                                This license permits us to conduct the business of wholesale of drugs other than those specified in Schedule C, C(1) and X. It ensures that our premises, storage, and distribution practices meet the stringent requirements for general drug wholesale.
+                            </p>
+                        </li>
+                        <li>
+                            <span class="font-semibold text-blue-600">Form 21B: Wholesale Drug License for Schedule C & C(1) Drugs</span>
+                            <p class="text-sm text-gray-600 ml-5">
+                                This license specifically authorizes us to wholesale drugs specified in Schedule C and C(1) (biological and other special products) to the Drugs and Cosmetics Rules, 1945. This includes critical items like vaccines, sera, and other biological preparations, which often require specialized handling and storage (e.g., cold chain management).
+                            </p>
+                        </li>
+                    </ul>
+                    <p class="text-gray-700 mt-4 text-sm">
+                        These licenses are regularly renewed and our operations are subject to periodic inspections by regulatory authorities, ensuring continuous adherence to the highest standards.
+                    </p>
+                </div>
+
+                <!-- Quality Assurance Section -->
+                <div class="bg-blue-50 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4 flex items-center">
+                        <!-- Shield Check SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check mr-3 text-blue-600">
+                            <path d="M20 13c0 5-4 9-8 9s-8-4-8-9V5l8-3 8 3v8Z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        Our Quality Assurance
+                    </h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-3">
+                        <li>
+                            <span class="font-semibold text-blue-600">Good Distribution Practices (GDP):</span> We implement rigorous GDP guidelines to ensure that the quality and integrity of medicines are maintained throughout the supply chain, from manufacturer to end-user.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-blue-600">Temperature Controlled Storage:</span> Our warehouses are equipped with state-of-the-art temperature monitoring systems to ensure optimal storage conditions for all products, especially those requiring cold chain management.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-blue-600">Traceability & Authenticity:</span> We maintain comprehensive records for complete traceability of every product, ensuring authenticity and preventing counterfeit drugs from entering the supply chain.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-blue-600">Regular Audits & Training:</span> Our facilities and processes undergo regular internal and external audits. Our staff receives continuous training on regulatory updates and best practices.
+                        </li>
+                        <li>
+                            <span class="font-semibold text-blue-600">Risk Management:</span> We have robust risk assessment and management protocols in place to identify and mitigate potential risks throughout the distribution process.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-lg text-gray-700">
+                    For more information on our quality management system or to request specific compliance documentation, please feel free to <a href="contact.html" class="text-blue-600 hover:underline font-semibold">contact us</a>.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white p-6 text-center rounded-t-xl mt-8">
+        <div class="container mx-auto">
+            <p>&copy; <span id="current-year-compliance"></span> Quality Medigen Pharmaceuticals. All rights reserved.</p>
+            <p class="mt-2 text-sm">Committed to Quality and Regulatory Compliance.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
